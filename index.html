@@ -30,22 +30,22 @@
 </head>
 <body>
 <h1>☀️ Solar Dashboard</h1>
-<div class="subtitle">Impianto 6.0 kWp · Lecce · Aggiornato 10/12/2026 21:00</div>
+<div class="subtitle">Impianto 6.0 kWp · Lecce · Aggiornato 11/12/2026 21:00</div>
 
 <div class="grid">
   <div class="card">
     <div class="label">Produzione oggi</div>
-    <div class="value" style="color:#f59e0b">6.3</div>
-    <div class="sub">kWh (attesi 6.6)</div>
+    <div class="value" style="color:#f59e0b">7.7</div>
+    <div class="sub">kWh (attesi 7.2)</div>
   </div>
   <div class="card">
     <div class="label">Performance Ratio</div>
-    <div class="value" style="color:#27a844">96%</div>
-    <div class="sub">corretto: <b>96%</b> · 0h clip</div>
+    <div class="value" style="color:#27a844">106%</div>
+    <div class="sub">corretto: <b>100%</b> · 0h clip</div>
   </div>
   <div class="card">
     <div class="label">Dalla rete oggi</div>
-    <div class="value" style="color:#6366f1">28.6</div>
+    <div class="value" style="color:#6366f1">35.1</div>
     <div class="sub">kWh acquistati</div>
   </div>
   <div class="card">
@@ -56,7 +56,7 @@
   <div class="card">
     <div class="label">Batteria ora</div>
     <div class="value" style="color:#3b82f6">5%</div>
-    <div class="sub">2026-12-10 21:50</div>
+    <div class="sub">2026-12-11 21:50</div>
   </div>
   <div class="card">
     <div class="label">Miglior giorno</div>
@@ -84,13 +84,13 @@
 <div class="footer">Solar Dashboard · aggiornata automaticamente ogni sera alle 22:00</div>
 
 <script>
-const dates = ["11-27", "11-28", "11-29", "11-30", "12-01", "12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10"];
-const prod  = [6.49, 7.66, 9.27, 9.18, 7.72, 10.85, 10.89, 8.97, 8.48, 7.01, 10.2, 9.68, 11.38, 6.29];
-const exp   = [4.19, 9.31, 10.66, 11.73, 9.25, 12.06, 11.76, 9.64, 10.2, 11.18, 11.72, 10.31, 10.16, 6.56];
-const pr    = [154.9, 82.3, 87.0, 78.3, 83.5, 90.0, 92.6, 93.0, 83.1, 62.7, 87.0, 93.9, 112.0, 95.9];
-const prColors = ["#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#ffc107", "#27a844", "#27a844", "#27a844", "#27a844"];
+const dates = ["11-28", "11-29", "11-30", "12-01", "12-02", "12-03", "12-04", "12-05", "12-06", "12-07", "12-08", "12-09", "12-10", "12-11"];
+const prod  = [7.66, 9.27, 9.18, 7.72, 10.85, 10.89, 8.97, 8.48, 7.01, 10.2, 9.68, 11.38, 6.29, 7.67];
+const exp   = [9.31, 10.66, 11.73, 9.25, 12.06, 11.76, 9.64, 10.2, 11.18, 11.72, 10.31, 10.16, 6.56, 7.24];
+const pr    = [82.3, 87.0, 78.3, 83.5, 90.0, 92.6, 93.0, 83.1, 62.7, 87.0, 93.9, 112.0, 95.9, 105.9];
+const prColors = ["#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844", "#ffc107", "#27a844", "#27a844", "#27a844", "#27a844", "#27a844"];
 
-const prodCorretta = [4.19, 7.66, 9.27, 9.18, 7.72, 10.85, 10.89, 8.97, 10.2, 8.02, 11.72, 9.68, 10.16, 6.29];
+const prodCorretta = [7.66, 9.27, 9.18, 7.72, 10.85, 10.89, 8.97, 10.2, 8.02, 11.72, 9.68, 10.16, 6.29, 7.24];
 new Chart(document.getElementById('chartProd'), {
   type: 'bar',
   data: {
@@ -132,7 +132,7 @@ new Chart(document.getElementById('chartProd'), {
   }
 });
 
-const prAdj = [100, 82.3, 87.0, 78.3, 83.5, 90.0, 92.6, 93.0, 100, 71.8, 100, 93.9, 100, 95.9];
+const prAdj = [82.3, 87.0, 78.3, 83.5, 90.0, 92.6, 93.0, 100, 71.8, 100, 93.9, 100, 95.9, 100];
 const prAdjColors = prAdj.map(v => v >= 75 ? '#27a844' : v >= 55 ? '#ffc107' : '#dc3545');
 new Chart(document.getElementById('chartPR'), {
   type: 'bar',
